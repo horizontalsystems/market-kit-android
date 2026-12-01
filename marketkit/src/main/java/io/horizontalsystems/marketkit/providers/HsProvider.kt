@@ -56,7 +56,7 @@ import java.math.BigDecimal
 class HsProvider(baseUrl: String, apiKey: String) {
 
     private val service by lazy {
-        RetrofitUtils.build("${baseUrl}/v1/", mapOf("apikey" to apiKey))
+        RetrofitUtils.build("${baseUrl}/v1/", mapOf("X-API-Key" to apiKey))
             .create(MarketService::class.java)
     }
 
