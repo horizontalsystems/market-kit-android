@@ -57,6 +57,14 @@ sealed class TokenType : Parcelable {
     @Parcelize @Serializable
     data class Nep141(val contractId: String) : TokenType()
 
+    /**
+     * Bitcoin Cash CashToken; [category] is the token category id, 64 hex characters.
+     * The type is not named `bitcoin-cash`: the coin list uses that name for SLP tokens, and an SLP token id looks
+     * like a category.
+     */
+    @Parcelize @Serializable
+    data class CashToken(val category: String) : TokenType()
+
     @Parcelize @Serializable
     data class Unsupported(val type: String, val reference: String) : TokenType()
 
@@ -74,6 +82,7 @@ sealed class TokenType : Parcelable {
                 is ThorchainAsset -> listOf("thorchain", denom)
                 is XrpAsset -> listOf("xrp", "$currency-$issuer")
                 is Nep141 -> listOf("near-protocol", contractId)
+                is CashToken -> listOf("cashtoken", category)
                 is Unsupported -> if (reference.isNotBlank()) {
                     listOf("unsupported", type, reference)
                 } else {
@@ -96,6 +105,7 @@ sealed class TokenType : Parcelable {
             is ThorchainAsset -> Value("thorchain", denom)
             is XrpAsset -> Value("xrp", "$currency-$issuer")
             is Nep141 -> Value("near-protocol", contractId)
+            is CashToken -> Value("cashtoken", category)
             is Unsupported -> Value(type, reference)
         }
 
@@ -175,6 +185,12 @@ sealed class TokenType : Parcelable {
                 "near-protocol" -> {
                     if (reference.isNotBlank()) {
                         return Nep141(reference)
+                    }
+                }
+
+                "cashtoken" -> {
+                    if (reference.isNotBlank()) {
+                        return CashToken(reference)
                     }
                 }
             }
