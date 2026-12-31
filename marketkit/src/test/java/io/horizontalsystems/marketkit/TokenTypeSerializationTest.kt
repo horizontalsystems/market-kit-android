@@ -19,6 +19,7 @@ class TokenTypeSerializationTest {
         TokenType.ThorchainAsset("rune"),
         TokenType.XrpAsset("524C555344000000000000000000000000000000", "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De"),
         TokenType.Nep141("usdt.tether-token.near"),
+        TokenType.CashToken("905c7a59452f4d2bad9a5d4938dd1c3e08aa77148b34d42ec5d5b7e419216e70"),
         TokenType.Unsupported("unsupported", "reference"),
     )
 
